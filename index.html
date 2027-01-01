@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio Demo (Copy)</title>
+<meta name="claude:search" content="A black and silver developer portfolio demo with a side menu that scrolls through profile, projects, journey, toolkit and resume request sections.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090a;--text:#eef0f3;--dim:#9aa1ab;--line:#2b2f36;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:radial-gradient(900px at 85% -10%,#2a2e36,var(--bg) 60%) fixed;color:var(--text);font:400 1rem/1.65 Manrope,system-ui,sans-serif;display:grid;grid-template-columns:240px 1fr}
+nav{border-right:1px solid var(--line);padding:36px 24px;display:flex;flex-direction:column;gap:6px}
+nav b{font:600 2rem Cormorant Garamond,serif;margin-bottom:30px}
+nav button{all:unset;cursor:pointer;padding:9px 0;color:var(--dim);border-bottom:1px solid var(--line);transition:.3s}
+nav button:hover,nav button[aria-current=true]{color:var(--text);padding-left:12px;border-color:var(--text)}
+nav button:focus-visible{outline:2px solid var(--text)}
+main{padding:7vw 6vw;max-width:1000px}
+section{display:none}section.on{display:block}
+section.on>*{animation:in .7s both}section.on>:nth-child(2){animation-delay:.12s}section.on>:nth-child(3){animation-delay:.24s}section.on>:nth-child(4){animation-delay:.36s}
+@keyframes in{from{opacity:0;transform:translateX(40px);filter:blur(8px)}}
+h1,h2,h3{font-family:Cormorant Garamond,serif;line-height:1.05;margin:0 0 20px}
+h1{font-size:clamp(3.2rem,9vw,7.5rem)}h2{font-size:clamp(2.6rem,6vw,4.6rem)}h3{font-size:2rem;margin:0 0 8px}
+em{background:linear-gradient(100deg,#fff,#7d848f,#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-200%}}
+.lead{font-size:1.2rem;max-width:46ch;color:var(--dim)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--line);margin-top:34px}
+.row>div{padding:22px 22px 0 0}
+details{border-top:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;font:600 2rem Cormorant Garamond,serif}
+details[open]>:not(summary){animation:in .5s both}
+small{color:var(--dim);display:block}
+a.btn{display:inline-block;margin:16px 12px 0 0;padding:12px 26px;border:1px solid var(--text);border-radius:40px;color:inherit;text-decoration:none;transition:.3s}
+a.btn:hover{background:var(--text);color:var(--bg)}
+@media(max-width:760px){body{display:block}nav{flex-direction:row;flex-wrap:wrap;gap:16px;padding:16px;border:0}nav b{width:100%;margin:0}nav button:hover,nav button[aria-current=true]{padding-left:0}main{padding:30px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+nav{background:linear-gradient(160deg,#f7f8fa,#b4bac3 45%,#e4e7ec 70%,#9ba2ad);color:#0b0c0e}
+nav button{color:#30343b;border-color:#0b0c0e33}
+nav button:hover,nav button[aria-current=true]{color:#000;border-color:#000;font-weight:700}
+nav button:focus-visible{outline-color:#000}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.row>div{transition:transform .3s}.row>div:hover{transform:translateY(-6px)}
+h1,h2,h3,summary{font-variant-numeric:lining-nums}
+nav{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;align-self:start;overflow-y:auto}
+main{padding-top:0;padding-bottom:0}
+section{display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding:64px 0;overflow-wrap:anywhere}
+section>*{opacity:0}section.on>*{opacity:1}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:760px){nav{height:auto;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;z-index:2}nav b{display:none}section{scroll-margin-top:60px}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<nav><button>Hello</button><button>About me</button><button>Projects</button><button>Journey</button><button>Toolkit</button><button>Resume &amp; contact</button></nav>
+<main>
+<section>
+<h1><span style="display:block;font:400 1.5rem Manrope,system-ui,sans-serif;margin-bottom:16px">Hello, welcome to my portfolio</span>I’m Brinda V S<br><em>builds to learn.</em></h1>
+<p class="lead">Turning real problems into working applications. I’m a second-year Computer Science and Engineering student who loves to explore, build and keep learning.</p>
+<div class="row"><div><h3>Explore</h3>New ideas and technologies.</div><div><h3>Build</h3>Applications that are useful.</div><div><h3>Grow</h3>A little with every project.</div></div>
+</section>
+<section>
+<h2>Who <em>I am</em></h2>
+<p class="lead">I’m Brinda V S, a Computer Science and Engineering student at Velalar College of Engineering and Technology. I like understanding how things work, then building something useful with what I learn.</p>
+<div class="row"><div><h3>What I do</h3>I design and build applications that make everyday tasks simpler and safer.</div><div><h3>What interests me</h3>Learning new things, exploring new technologies, web development and email security.</div><div><h3>How I grow</h3>By practising, experimenting, learning from mistakes and sharing ideas with others.</div></div>
+</section>
+<section>
+<h2>Selected <em>work</em></h2>
+<details open><summary>Capacity Connect</summary><small>Smart India Hackathon · MoES and IMD</small><p>A centralised web portal for organisational training, competency development and knowledge sharing.</p><p><b>The challenge:</b> training material, skill records and progress are hard to manage when they are scattered.</p><p><b>The solution:</b> one place for learning resources, assessments, feedback, trainer management and competency mapping, so skill gaps are easier to see.</p><a class="btn" href="https://capacity-connect-s.netlify.app/" target="_blank" rel="noopener">View live site ↗</a></details>
+<details open><summary>Phishing Detection</summary><small>Zentro Hackathon · Email security</small><p>A website that checks emails and detects fake ones before someone is tricked.</p><p><b>The challenge:</b> scam emails copy trusted senders and push people to click links or share passwords.</p><p><b>The solution:</b> the user checks a suspicious email on the site and learns whether it looks fake, so they can stop before acting.</p><p><b>Warning signs of a fake email:</b> a sender address that doesn’t match the name, urgent or threatening wording, unexpected attachments, misleading links and requests for passwords or payment.</p><p><b>Why it matters:</b> one careless click can expose accounts, money or personal data. A quick check gives people a moment to think first.</p><p><b>How it is used:</b> open the site, check the email you doubt, read the result and decide safely whether to reply, click or delete.</p><p><b>Who it helps:</b> students, staff and anyone who receives email from unfamiliar senders.</p></details>
+</section>
+<section>
+<h2>The journey <em>so far</em></h2>
+<div class="row"><div><h3>Smart India Hackathon</h3>With Capacity Connect, our team earned a place in the department-level selection, taking on a real need in training and skill development.</div><div><h3>4+ hackathons</h3>Practice in turning ideas into working solutions under time limits.</div><div><h3>PyMentor</h3>Part of the community at Club PyLamp.</div></div>
+<div class="row"><div><h3>What I’ve learned</h3>To understand the problem first, work as a team and explain ideas clearly.</div><div><h3>What’s next</h3>Stronger projects, new technologies and bigger challenges.</div></div>
+</section>
+<section>
+<h2>My <em>toolkit</em></h2>
+<p class="lead">The languages and databases I work with.</p>
+<div class="row"><div><h3>Programming</h3><p><b>C</b><small>Fundamentals and logic building</small></p><p><b>C++</b><small>Object-oriented programming</small></p><p><b>Python</b><small>Scripting and problem solving</small></p><p><b>Java</b><small>Object-oriented applications</small></p></div><div><h3>Web</h3><p><b>HTML</b><small>Page structure</small></p><p><b>CSS</b><small>Styling and responsive layouts</small></p><p><b>JavaScript</b><small>Interactive features</small></p></div><div><h3>Databases</h3><p><b>SQL</b><small>Tables and queries</small></p><p><b>MongoDB</b><small>Document-based storage</small></p></div></div>
+<div class="row"><div><h3>Applied in</h3>Hackathons, web development and hands-on learning.</div><div><h3>Exploring</h3>New tools and technologies.</div></div>
+</section>
+<section>
+<h2>Let’s <em>talk</em></h2>
+<p class="lead">I’m open to internships, hackathon teams, project collaborations and conversations about technology. Ask for my resume or drop me a message.</p>
+<div class="row" style="margin-bottom:24px"><div><h3>Education</h3>Second-year student<br>B.E. Computer Science and Engineering<br>Velalar College of Engineering and Technology</div><div><h3>Email</h3>brindaselvakumar01@gmail.com</div><div><h3>LinkedIn</h3>linkedin.com/in/brinda-selvakumar-015523390</div></div>
+<a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=brindaselvakumar01@gmail.com&su=Resume%20request&body=Hello%2C%20could%20you%20please%20share%20your%20resume%3F" target="_blank" rel="noopener">Request my resume</a>
+<a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=brindaselvakumar01@gmail.com" target="_blank" rel="noopener">Email me</a>
+<a class="btn" href="https://www.linkedin.com/in/brinda-selvakumar-015523390" target="_blank" rel="noopener">LinkedIn ↗</a>
+</section>
+</main>
+<script>
+const b=document.querySelectorAll('nav button'),s=document.querySelectorAll('section');
+function mark(){let n=0;s.forEach((x,i)=>{const r=x.getBoundingClientRect();if(r.top<innerHeight*.5)n=i;if(r.top<innerHeight*.8)x.classList.add('on')});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)n=s.length-1;b.forEach((x,i)=>x.setAttribute('aria-current',i===n))}
+b.forEach((x,i)=>x.onclick=()=>s[i].scrollIntoView());
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+const c=document.getElementById('stars'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const p=Array.from({length:70},()=>[Math.random(),Math.random(),.0002+Math.random()*.0005]);
+(function draw(){c.width=innerWidth;c.height=innerHeight;g.fillStyle='#c9ced666';p.forEach(d=>{d[1]=(d[1]-d[2]+1)%1;g.fillRect(d[0]*c.width,d[1]*c.height,2,2)});if(!still)requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
